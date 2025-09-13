@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Calculator</title>
+    <style>
+     @font-face {
+    font-family: 'DS-Digital Normal';
+    font-style: normal;
+    font-weight: normal;
+    src: local('DS-Digital Normal'), url('DS-DIGI.woff') format('woff');
+    }
+      .calculator-body {
+        height: 450px;
+        width: 350px;
+        background-color: plum;
+        margin: 30px auto;
+        border-radius: 35px;
+        padding: 25px;
+        padding-top: 30px;
+      }
+      .screen {
+        background-color: peachpuff;
+        text-align: right;
+        height: 55px;
+        width: 300px;
+        border-radius: 20px;
+        border: none;
+        display: block;
+        margin: 0 auto;
+        font-size: 35px;
+        padding: 4px 9px;
+        margin-bottom: 20px;
+        font-family: 'DS-Digital Normal';
+      }
+      .buttons-container {
+        height: 260px;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0px;
+        margin-bottom: 8px;
+      }
+      .btn {
+        background-color: papayawhip;
+        width: 65px;
+        text-align: center;
+        padding: 4px 4px;
+        font-size: 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background-color: red;
+        transition: 0.5s;
+        box-shadow: 0 0 5px 0 #fff;
+      }
+      .btn-equals {
+        background-color: #ff6348;
+        height: 70px;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator-body">
+      <input type="text" value="0" class="screen" />
+
+      <div class="buttons-container">
+        <button class="btn">AC</button>
+        <button class="btn">7</button>
+        <button class="btn">4</button>
+        <button class="btn">1</button>
+        <button class="btn">0</button>
+
+        <button class="btn">M+</button>
+        <button class="btn">8</button>
+        <button class="btn">5</button>
+        <button class="btn">2</button>
+        <button class="btn">.</button>
+
+        <button class="btn">*</button>
+        <button class="btn">9</button>
+        <button class="btn">6</button>
+        <button class="btn">3</button>
+        <button class="btn">%</button>
+
+        <button class="btn">/</button>
+        <button class="btn">-</button>
+        <button class="btn">+</button>
+        <button class="btn btn-equals">=</button>
+      </div>
+    </div>
+  </body>
+</html>
