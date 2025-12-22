@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Calculator</title>
+    <style>
+     @font-face {
+    font-family: 'DS-Digital Normal';
+    font-style: normal;
+    font-weight: normal;
+    src: local('DS-Digital Normal'), url('DS-DIGI.woff') format('woff');
+    }
+      .calculator-body {
+        height: 450px;
+        width: 350px;
+        background-color: plum;
+        margin: 30px auto;
+        border-radius: 35px;
+        padding: 25px;
+        padding-top: 30px;
+      }
+      .screen {
+        background-color: peachpuff;
+        text-align: right;
+        height: 55px;
+        width: 300px;
+        border-radius: 20px;
+        border: none;
+        display: block;
+        margin: 0 auto;
+        font-size: 35px;
+        padding: 4px 9px;
+        margin-bottom: 20px;
+        font-family: 'DS-Digital Normal';
+      }
+      .buttons-container {
+        height: 260px;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0px;
+        margin-bottom: 8px;
+      }
+      .btn {
+        background-color: papayawhip;
+        width: 65px;
+        text-align: center;
+        padding: 4px 4px;
+        font-size: 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background-color: red;
+        transition: 0.5s;
+        box-shadow: 0 0 5px 0 #fff;
+      }
+      .btn-equals {
+        background-color: #ff6348;
+        height: 70px;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator-body">
+      <input type="text" value="0" class="screen" />
+
+      <div class="buttons-container">
+        <button class="btn">AC</button>
+        <button class="btn">7</button>
+        <button class="btn">4</button>
+        <button class="btn">1</button>
+        <button class="btn">0</button>
+
+        <button class="btn">M+</button>
+        <button class="btn">8</button>
+        <button class="btn">5</button>
+        <button class="btn">2</button>
+        <button class="btn">.</button>
+
+        <button class="btn">*</button>
+        <button class="btn">9</button>
+        <button class="btn">6</button>
+        <button class="btn">3</button>
+        <button class="btn">%</button>
+
+        <button class="btn">/</button>
+        <button class="btn">-</button>
+        <button class="btn">+</button>
+        <button class="btn btn-equals">=</button>
+      </div>
+    </div>
+  </body>
+</html>
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To Do List</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background-color: lightblue;
+    }
+
+    .img-header {
+      height: 80px;
+    }
+
+    .header {
+      text-align: center;
+    }
+
+    #todo-item-container {
+      padding: 20px 40px;
+    }
+
+    .todo-item {
+      padding: 5px 20px;
+      border: 1px solid black;
+      border-radius: 20px;
+      margin: 10px auto;
+      display: flex;
+      justify-content: space-between;
+      width: 300px;
+    }
+
+    .todo-add-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: burlywood;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #todo-input {
+      padding: 6px 20px;
+      width: 200px;
+      margin-right: 30px;
+    }
+
+    #add-button {
+      height: 60px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <img src="images/list.png" alt="To-Do-list" class="img-header"/>
+    <h1>Simple To Do App</h1>
+  </div>
+
+  <div id="todo-item-container"></div>
+
+  <div class="todo-add-container">
+    <input type="text" id="todo-input" placeholder="Add a new task"/>
+    <button onclick="addToDo()">Add</button>
+  </div>
+
+  <script>
+    const todoItems = ["RTC Homework", "gym", "Exam study"];
+
+    function displayToDoItems() {
+      const todoItemContainer = document.getElementById("todo-item-container");
+      todoItemContainer.innerHTML = "";
+
+      for (let i = 0; i < todoItems.length; i++) {
+        todoItemContainer.innerHTML += `
+          <div class="todo-item">
+            ${todoItems[i]}
+            <button onclick="deleteTask(${i})">Delete</button>
+          </div>
+        `;
+      }
+    }
+
+    function addToDo() {
+      const todoInput = document.getElementById("todo-input");
+      const newToDoItem = todoInput.value;
+
+      if (!newToDoItem.trim()) {
+        alert("Please enter a valid task");
+        return;
+      }
+
+      todoItems.push(newToDoItem);
+      todoInput.value = "";
+      displayToDoItems();
+    }
+
+    function deleteTask(index) {
+      todoItems.splice(index, 1);
+      displayToDoItems();
+    }
+
+    displayToDoItems();
+  </script>
+</body>
+</html>
